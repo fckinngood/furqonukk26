@@ -1,0 +1,119 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 15px;
+}
+
+.header {
+  text-align: center;
+  color: #38bdf8;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  background: #1e293b;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.sensor {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.card {
+  flex: 1;
+  background: #1e293b;
+  padding: 10px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.relay {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px,1fr));
+  gap: 10px;
+}
+
+.relay-box {
+  background: #1e293b;
+  padding: 10px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+button {
+  padding: 5px 10px;
+  margin: 3px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.on { background: green; }
+.off { background: red; }
+
+.connect { background: blue; color:white; }
+.disconnect { background: red; color:white; }
+
+.manual { background: orange; }
+.auto { background: cyan; }
+
+.mode {
+  text-align: center;
+  margin: 10px;
+}
+
+.chart, .log {
+  background: #1e293b;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+canvas {
+  max-height: 200px;
+}
+
+table {
+  width: 100%;
+}
+
+th {
+  background: #38bdf8;
+  color: black;
+}
+
+td, th {
+  padding: 5px;
+  text-align: center;
+}
+
+/* warna suhu */
+.normal { color: #22c55e; }
+.sedang { color: yellow; }
+.tinggi { color: red; }
+
+/* warna mode */
+.manual-mode { color: orange; }
+.auto-mode { color: cyan; }
+
+/* popup */
+.popup {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: black;
+  padding: 10px;
+  border-radius: 8px;
+  display: none;
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT Monitoring</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+  <h2 class="header">IoT Monitoring</h2>
+
+  <div class="top">
+    <div>
+      <p>Status ESP: <span id="statusESP">Disconnected</span></p>
+      <p>Mode: <span id="mode">-</span></p>
+    </div>
+
+    <div>
+      <button onclick="connectMQTT()" class="btn connect">Connect</button>
+      <button onclick="disconnectMQTT()" class="btn disconnect">Disconnect</button>
+    </div>
+  </div>
+
+  <!-- SENSOR -->
+  <div class="sensor">
+    <div class="card">
+      <h4>Suhu</h4>
+      <p id="suhu">--</p>
+    </div>
+
+    <div class="card">
+      <h4>Kelembapan</h4>
+      <p id="hum">--</p>
+    </div>
+
+    <div class="card">
+      <h4>LDR</h4>
+      <p id="ldr">-</p>
+    </div>
+  </div>
+
+  <!-- RELAY -->
+  <div class="relay">
+    <div class="relay-box">
+      <p>Relay 1</p>
+      <button onclick="sendRelay('relay1_on')" class="on">ON</button>
+      <button onclick="sendRelay('relay1_off')" class="off">OFF</button>
+    </div>
+
+    <div class="relay-box">
+      <p>Relay 2</p>
+      <button onclick="sendRelay('relay2_on')" class="on">ON</button>
+      <button onclick="sendRelay('relay2_off')" class="off">OFF</button>
+    </div>
+
+    <div class="relay-box">
+      <p>Relay 3</p>
+      <button onclick="sendRelay('relay3_on')" class="on">ON</button>
+      <button onclick="sendRelay('relay3_off')" class="off">OFF</button>
+    </div>
+
+    <div class="relay-box">
+      <p>Relay 4</p>
+      <button onclick="sendRelay('relay4_on')" class="on">ON</button>
+      <button onclick="sendRelay('relay4_off')" class="off">OFF</button>
+    </div>
+  </div>
+
+  <!-- MODE -->
+  <div class="mode">
+    <button onclick="setMode('manual')" class="manual">Manual</button>
+    <button onclick="setMode('auto')" class="auto">Auto</button>
+  </div>
+
+  <!-- CHART -->
+  <div class="chart">
+    <canvas id="chart"></canvas>
+  </div>
+
+  <!-- LOG -->
+  <div class="log">
+    <h4>History</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Waktu</th>
+          <th>Suhu</th>
+          <th>Hum</th>
+          <th>LDR</th>
+        </tr>
+      </thead>
+      <tbody id="logTable"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<div id="popup" class="popup"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
